@@ -35,25 +35,27 @@ export function BriefReadyApp() {
   }, [requestText])
 
   return (
-    <div className="flex flex-col">
-      <div
-        role="note"
-        className="flex items-center justify-center gap-2 border-b border-primary/25 bg-accent px-4 py-2 text-center text-sm text-accent-foreground"
-      >
-        <Info className="size-4 shrink-0 text-primary" aria-hidden="true" />
-        <span>AI results are drafts for human review.</span>
-      </div>
-
-      <header className="border-b border-border">
-        <div className="mx-auto flex max-w-7xl flex-col gap-1 px-4 py-5 sm:flex-row sm:items-baseline sm:justify-between sm:px-6">
-          <h1 className="text-lg font-semibold tracking-tight">Analyse a request</h1>
-          <p className="text-sm text-muted-foreground">
-            {"See what's confirmed, unclear, or missing before you quote."}
-          </p>
+    <div className="flex flex-col bg-dark-bg">
+      <header className="border-b border-dark-outline bg-dark-bg hero-glow-dark">
+        <div className="mx-auto flex max-w-[1152px] flex-col gap-4 px-6 py-8 md:flex-row md:items-center md:justify-between">
+          <div className="flex flex-col gap-1">
+            <h1 className="font-headline text-headline-lg-mobile font-bold text-dark-heading lg:text-headline-lg">
+              Analyse a request
+            </h1>
+            <p className="font-body text-body-lg text-on-dark-bg">
+              {"See what's confirmed, unclear, or missing before you quote."}
+            </p>
+          </div>
+          <div className="inline-flex shrink-0 items-center gap-2 self-start rounded-xl border border-dark-outline bg-dark-surface px-6 py-2">
+            <Info className="size-5 text-dark-accent" aria-hidden="true" />
+            <span className="font-body text-body-sm text-dark-heading">
+              AI results are drafts for human review.
+            </span>
+          </div>
         </div>
       </header>
 
-      <main id="main" className="mx-auto grid w-full max-w-7xl flex-1 grid-cols-1 gap-6 px-4 py-6 sm:px-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-8 lg:py-8">
+      <main id="main" className="mx-auto grid w-full max-w-[1152px] flex-1 grid-cols-1 items-start gap-8 px-6 py-8 lg:grid-cols-12">
         <RequestPanel
           value={requestText}
           onChange={setRequestText}

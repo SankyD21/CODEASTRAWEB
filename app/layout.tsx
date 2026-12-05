@@ -1,19 +1,20 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
-import { IBM_Plex_Mono, IBM_Plex_Sans } from 'next/font/google'
+import { Lato, Wix_Madefor_Display } from 'next/font/google'
 import { SiteNav } from '@/components/site/site-nav'
+import { SiteFooter } from '@/components/site/site-footer'
 import './globals.css'
 
-const plexSans = IBM_Plex_Sans({
+const lato = Lato({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-plex-sans',
+  weight: ['400', '700'],
+  variable: '--font-lato',
 })
 
-const plexMono = IBM_Plex_Mono({
+const wixMadeforDisplay = Wix_Madefor_Display({
   subsets: ['latin'],
-  weight: ['400', '500'],
-  variable: '--font-plex-mono',
+  weight: ['600', '700'],
+  variable: '--font-wix-madefor-display',
 })
 
 export const metadata: Metadata = {
@@ -44,8 +45,8 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  colorScheme: 'dark',
-  themeColor: '#14191d',
+  colorScheme: 'light',
+  themeColor: '#0B1220',
 }
 
 export default function RootLayout({
@@ -54,8 +55,8 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className={`${plexSans.variable} ${plexMono.variable} bg-background`}>
-      <body className="font-sans antialiased">
+    <html lang="en" className={`${lato.variable} ${wixMadeforDisplay.variable} bg-background`}>
+      <body className="min-h-screen bg-background font-sans text-on-background antialiased">
         <a
           href="#main"
           className="sr-only rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground focus:not-sr-only focus:fixed focus:left-4 focus:top-3 focus:z-50"
@@ -64,6 +65,7 @@ export default function RootLayout({
         </a>
         <SiteNav />
         {children}
+        <SiteFooter />
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
     </html>

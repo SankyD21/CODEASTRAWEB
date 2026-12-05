@@ -23,6 +23,7 @@ export function BriefEditor({ initialBrief }: { initialBrief: string }) {
             onClick={() => setBrief(initialBrief)}
             disabled={!edited}
             aria-label="Reset brief to the generated draft"
+            className="h-9 px-3 text-on-surface hover:text-primary"
           >
             <RotateCcw aria-hidden="true" />
             Reset
@@ -39,7 +40,7 @@ export function BriefEditor({ initialBrief }: { initialBrief: string }) {
         value={brief}
         onChange={(e) => setBrief(e.target.value)}
         rows={14}
-        className="w-full resize-y rounded-lg border border-input bg-background px-4 py-3 font-mono text-[13px] leading-relaxed text-foreground outline-none transition-colors focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30"
+        className="min-h-[12rem] w-full resize-y rounded-lg border border-outline-strong bg-background px-4 py-3 font-body text-body-md leading-relaxed text-on-surface-strong outline-none transition-colors focus:border-primary focus:ring-1 focus:ring-primary"
       />
     </SectionCard>
   )

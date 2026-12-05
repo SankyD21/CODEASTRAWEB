@@ -55,39 +55,22 @@ export function RequestPanel({ value, onChange, onAnalyse, isLoading, activeQuot
   }
 
   return (
-    <section aria-labelledby="request-heading" className="flex flex-col gap-4 lg:sticky lg:top-6 lg:self-start">
-      <div className="flex items-center justify-between gap-3">
-        <h2 id="request-heading" className="text-sm font-medium uppercase tracking-wider text-muted-foreground">
-          Client request
-        </h2>
-        <div className="flex items-center gap-1">
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={() => onChange(mockRequest)}
-            disabled={isLoading}
-            aria-label="Load the sample bakery request"
+    <section aria-labelledby="request-heading" className="flex min-w-0 flex-col lg:col-span-5 lg:sticky lg:top-24 lg:self-start">
+      <article className="flex flex-col gap-4 rounded-2xl border border-dark-outline bg-dark-surface p-6 dark-card-shadow">
+        <div className="flex items-center justify-between gap-4 border-b border-dark-outline pb-4">
+          <h2 id="request-heading" className="font-headline text-title-lg font-bold text-dark-heading">
+            Client request
+          </h2>
+          <p
+            id="request-counter"
+            className={cn('text-label-sm tabular-nums', nearLimit ? 'text-dark-status-unclear' : 'text-on-dark-bg')}
           >
-            <FileText aria-hidden="true" />
-            Sample
-          </Button>
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={() => {
-              onChange('')
-              textareaRef.current?.focus()
-            }}
-            disabled={isLoading || value.length === 0}
-            aria-label="Clear the request text"
-          >
-            <Eraser aria-hidden="true" />
-            Clear
-          </Button>
+            {value.length.toLocaleString()} / {MAX_REQUEST_LENGTH.toLocaleString()}
+            <span className="sr-only"> characters used</span>
+          </p>
         </div>
-      </div>
 
-      <div className="relative overflow-hidden rounded-xl border border-input bg-card transition-colors focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/30">
+      <div className="relative overflow-hidden rounded-lg border border-dark-outline bg-dark-bg transition-colors focus-within:border-dark-accent focus-within:ring-1 focus-within:ring-dark-accent">
         <div
           ref={backdropRef}
           aria-hidden="true"
@@ -101,7 +84,7 @@ export function RequestPanel({ value, onChange, onAnalyse, isLoading, activeQuot
               {value.slice(0, quoteIndex)}
               <mark
                 ref={markRef}
-                className="rounded-sm bg-primary/30 text-transparent shadow-[0_0_0_3px_color-mix(in_oklch,var(--primary)_30%,transparent)] transition-colors"
+                className="rounded bg-dark-status-unclear-surface px-1 font-bold text-dark-status-unclear"
               >
                 {activeQuote}
               </mark>
@@ -128,15 +111,15 @@ export function RequestPanel({ value, onChange, onAnalyse, isLoading, activeQuot
           spellCheck
           className={cn(
             FIELD_TEXT,
-            'relative block h-72 w-full resize-none bg-transparent text-foreground caret-primary outline-none [scrollbar-gutter:stable] placeholder:text-muted-foreground lg:h-[calc(100dvh-20rem)] lg:max-h-[560px] lg:min-h-72',
+            'relative block h-72 w-full resize-none bg-transparent text-dark-heading caret-dark-accent outline-none [scrollbar-gutter:stable] placeholder:text-on-dark-bg lg:h-[min(45vh,400px)] lg:min-h-72',
           )}
         />
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <p id="request-hint" className="text-xs text-muted-foreground">
+      <div className="flex flex-col gap-3">
+        <p id="request-hint" className="font-body text-body-sm text-on-dark-bg">
           {hasHighlight ? (
-            <span className="text-primary">Highlighting the quoted text for the selected card.</span>
+            <span className="text-dark-accent">Highlighting the quoted text for the selected card.</span>
           ) : (
             <>
               Hover or focus a result to highlight its quote.{' '}
@@ -146,28 +129,57 @@ export function RequestPanel({ value, onChange, onAnalyse, isLoading, activeQuot
             </>
           )}
         </p>
-        <p
-          id="request-counter"
-          className={cn('font-mono text-xs tabular-nums', nearLimit ? 'text-warning' : 'text-muted-foreground')}
-        >
-          {value.length.toLocaleString()} / {MAX_REQUEST_LENGTH.toLocaleString()}
-          <span className="sr-only"> characters used</span>
-        </p>
       </div>
 
-      <Button size="lg" className="h-11 text-[15px]" onClick={onAnalyse} disabled={!canAnalyse} aria-busy={isLoading}>
-        {isLoading ? (
-          <>
-            <LoaderCircle className="animate-spin" aria-hidden="true" />
-            Analysing…
-          </>
-        ) : (
-          <>
-            <ScanSearch aria-hidden="true" />
-            Analyse
-          </>
-        )}
-      </Button>
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-dark-outline pt-4">
+          <div className="flex items-center gap-2">
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => onChange(mockRequest)}
+              disabled={isLoading}
+              aria-label="Load the sample bakery request"
+              className="h-9 rounded-md border-dark-outline bg-dark-surface px-4 text-dark-heading hover:border-dark-accent hover:text-dark-accent"
+            >
+              <FileText aria-hidden="true" />
+              Sample
+            </Button>
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => {
+                onChange('')
+                textareaRef.current?.focus()
+              }}
+              disabled={isLoading || value.length === 0}
+              aria-label="Clear the request text"
+              className="h-9 px-4 text-on-dark-bg hover:text-dark-heading"
+            >
+              <Eraser aria-hidden="true" />
+              Clear
+            </Button>
+          </div>
+          <Button
+            size="lg"
+            className="h-9 rounded-md bg-dark-accent px-6 text-label-lg text-on-dark-accent hover:bg-dark-accent-hover"
+            onClick={onAnalyse}
+            disabled={!canAnalyse}
+            aria-busy={isLoading}
+          >
+            {isLoading ? (
+              <>
+                <LoaderCircle className="animate-spin" aria-hidden="true" />
+                Analysing…
+              </>
+            ) : (
+              <>
+                <ScanSearch aria-hidden="true" />
+                Analyse
+              </>
+            )}
+          </Button>
+        </div>
+      </article>
     </section>
   )
 }

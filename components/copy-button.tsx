@@ -37,6 +37,7 @@ export function CopyButton({ getText, label }: { getText: () => string; label: s
       size="sm"
       onClick={async () => setCopied(await writeToClipboard(getText()))}
       aria-label={copied ? `${label} copied` : `Copy ${label}`}
+      className="h-9 rounded-md border-outline-strong bg-surface px-4 text-on-surface-strong hover:border-primary hover:text-primary"
     >
       {copied ? <Check className="text-primary" aria-hidden="true" /> : <Copy aria-hidden="true" />}
       <span aria-live="polite">{copied ? 'Copied' : 'Copy'}</span>
