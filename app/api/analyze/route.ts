@@ -5,10 +5,12 @@ import { verifyEvidence } from "@/lib/verify";
 
 const MAX_CHARS = 5000;
 
-const client = new OpenAI({
-  apiKey: process.env.ADAPTION_API_KEY,
-  baseURL: "https://api.prod.adaptionlabs.ai/api/v1",
-});
+function getClient() {
+  return new OpenAI({
+    apiKey: process.env.GROQ_API_KEY,
+    baseURL: "https://api.groq.com/openai/v1",
+  });
+}
 
 // Pull the JSON out of the AI's reply, even if it added ``` fences.
 function extractJson(text: string): unknown {
@@ -19,8 +21,8 @@ function extractJson(text: string): unknown {
 }
 
 async function askModel(request: string): Promise<string> {
-  const res = await client.chat.completions.create({
-    model: "deepseek-v4-flash",
+  const res = await getClient().chat.completions.create({
+    model: "openai/gpt-oss-20b",
     temperature: 0,
     messages: [
       { role: "system", content: SYSTEM_PROMPT },
