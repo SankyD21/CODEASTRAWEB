@@ -20,7 +20,7 @@ function isActive(pathname: string, href: string) {
 }
 
 const focusRing =
-  'outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background'
+  'outline-none focus-visible:ring-2 focus-visible:ring-dark-accent focus-visible:ring-offset-2 focus-visible:ring-offset-dark-bg'
 
 export function SiteNav() {
   const pathname = usePathname()
@@ -36,17 +36,17 @@ export function SiteNav() {
   }, [open])
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur supports-[backdrop-filter]:bg-background/75">
-      <nav aria-label="Main" className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+    <header className="sticky top-0 z-40 border-b border-dark-outline bg-dark-bg">
+      <nav aria-label="Primary navigation" className="mx-auto flex max-w-[1152px] items-center justify-between gap-6 px-6 py-4">
         <Link
           href="/"
           onClick={() => setOpen(false)}
-          className={cn('rounded-md text-lg font-semibold tracking-tight', focusRing)}
+          className={cn('rounded-sm font-display text-title-lg font-bold', focusRing)}
         >
-          Brief<span className="text-primary">Ready</span>
+          <span className="text-dark-heading">Brief</span><span className="text-dark-accent">Ready</span>
         </Link>
 
-        <ul className="hidden items-center gap-1 lg:flex">
+        <ul className="hidden items-center gap-8 md:flex">
           {NAV_LINKS.map((link) => {
             const active = isActive(pathname, link.href)
             return (
@@ -55,8 +55,8 @@ export function SiteNav() {
                   href={link.href}
                   aria-current={active ? 'page' : undefined}
                   className={cn(
-                    'rounded-md px-3 py-2 text-sm font-medium transition-colors',
-                    active ? 'bg-accent text-primary' : 'text-muted-foreground hover:bg-secondary hover:text-foreground',
+                    'text-label-lg font-label font-bold transition-colors duration-120',
+                    active ? 'text-dark-accent' : 'text-on-dark-bg hover:text-dark-heading',
                     focusRing,
                   )}
                 >
@@ -73,7 +73,7 @@ export function SiteNav() {
           aria-expanded={open}
           aria-controls="mobile-nav"
           className={cn(
-            'inline-flex size-10 items-center justify-center rounded-md text-foreground hover:bg-secondary lg:hidden',
+            'inline-flex size-10 items-center justify-center rounded-md text-dark-heading hover:bg-dark-surface md:hidden',
             focusRing,
           )}
         >
@@ -82,8 +82,8 @@ export function SiteNav() {
         </button>
       </nav>
 
-      <div id="mobile-nav" hidden={!open} className="border-t border-border lg:hidden">
-        <ul className="mx-auto flex max-w-7xl flex-col gap-1 px-4 py-3 sm:px-6">
+      <div id="mobile-nav" hidden={!open} className="border-t border-dark-outline md:hidden">
+        <ul className="mx-auto flex max-w-[1152px] flex-col gap-1 px-6 py-3">
           {NAV_LINKS.map((link) => {
             const active = isActive(pathname, link.href)
             return (
@@ -93,8 +93,8 @@ export function SiteNav() {
                   onClick={() => setOpen(false)}
                   aria-current={active ? 'page' : undefined}
                   className={cn(
-                    'flex rounded-md px-3 py-2.5 text-base font-medium',
-                    active ? 'bg-accent text-primary' : 'text-muted-foreground hover:bg-secondary hover:text-foreground',
+                    'flex rounded-md px-3 py-2.5 text-label-lg font-label font-bold',
+                    active ? 'text-dark-accent' : 'text-on-dark-bg hover:text-dark-heading',
                     focusRing,
                   )}
                 >

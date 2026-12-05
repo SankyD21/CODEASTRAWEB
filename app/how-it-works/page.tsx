@@ -13,7 +13,8 @@ import {
   type LucideIcon,
 } from 'lucide-react'
 import type { Metadata } from 'next'
-import { PageHeader, SectionHeading } from '@/components/site/page-header'
+import Link from 'next/link'
+import { ArrowRight } from 'lucide-react'
 
 export const metadata: Metadata = {
   title: 'How it works',
@@ -46,107 +47,140 @@ const SAFEGUARDS: { text: string; icon: LucideIcon }[] = [
 
 export default function HowItWorksPage() {
   return (
-    <main id="main" className="mx-auto flex w-full max-w-7xl flex-col gap-16 px-4 py-12 sm:px-6 lg:gap-20 lg:py-16">
-      <PageHeader
-        eyebrow="How it works"
-        title="From vague message to verified brief"
-        description="BriefReady combines an AI model with plain code checks. The model proposes, the code verifies, and a person decides."
-      />
+    <main id="main" className="flex flex-col bg-background">
+      <section className="relative overflow-hidden bg-dark-bg">
+        <div className="hero-glow-dark pointer-events-none absolute inset-0" aria-hidden="true" />
+        <div className="relative mx-auto flex max-w-[1152px] flex-col items-start gap-4 px-6 py-16">
+          <span className="inline-flex items-center rounded-full border border-dark-outline bg-dark-surface px-4 py-1 text-label-sm text-dark-accent">
+            HOW IT WORKS
+          </span>
+          <h1 className="max-w-4xl text-balance font-display text-display-lg-mobile font-bold text-dark-heading lg:text-display-lg lg:leading-[56px]">
+            From vague message to verified brief
+          </h1>
+          <p className="max-w-prose text-pretty font-body text-body-lg text-on-dark-bg">
+            BriefReady combines an AI model with plain code checks. The model proposes, the code verifies, and a person decides.
+          </p>
+        </div>
+      </section>
 
-      <section aria-labelledby="workflow-title" className="flex flex-col gap-8">
-        <SectionHeading id="workflow-title" title="Workflow" />
-        <ol className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
+      <div className="h-10 bg-gradient-to-b from-dark-bg to-background" aria-hidden="true" />
+
+      <section aria-labelledby="workflow-title" className="bg-background">
+        <div className="mx-auto flex max-w-[1152px] flex-col gap-8 px-6 py-16">
+          <h2 id="workflow-title" className="font-headline text-headline-lg-mobile font-bold text-on-surface-strong lg:text-headline-lg">
+            The 5-step workflow
+          </h2>
+          <ol className="grid grid-cols-1 items-stretch gap-4 md:grid-cols-5">
           {STEPS.map((step, index) => {
             const Icon = step.icon
             return (
-              <li key={step.title} className="relative flex flex-col gap-3 rounded-xl border border-border bg-card p-5">
-                <div className="flex items-center justify-between">
-                  <span className="flex size-10 items-center justify-center rounded-lg bg-accent text-primary">
-                    <Icon className="size-5" aria-hidden="true" />
+              <li key={step.title} className="flex flex-col gap-2 rounded-2xl border border-outline bg-surface p-6 card-shadow transition-transform duration-120 hover:-translate-y-0.5">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="inline-flex size-8 items-center justify-center rounded-full border border-primary/25 bg-primary-container font-label text-label-lg tabular-nums text-primary">
+                    <span className="sr-only">Step </span>{index + 1}
                   </span>
-                  <span className="font-mono text-sm text-muted-foreground">
-                    <span className="sr-only">Step </span>
-                    {index + 1}
-                    <span aria-hidden="true"> / {STEPS.length}</span>
-                  </span>
+                  <Icon className="size-6 text-primary" aria-hidden="true" />
                 </div>
-                <h3 className="font-semibold">{step.title}</h3>
-                <p className="text-sm leading-relaxed text-muted-foreground">{step.description}</p>
-                {index < STEPS.length - 1 ? (
-                  <span
-                    aria-hidden="true"
-                    className="absolute -right-4 top-10 hidden h-px w-4 bg-primary/50 lg:block"
-                  />
-                ) : null}
+                <h3 className="font-title text-title-md font-bold text-on-surface-strong">{step.title}</h3>
+                <p className="font-body text-body-sm text-on-surface">{step.description}</p>
               </li>
             )
           })}
-        </ol>
+          </ol>
+        </div>
       </section>
 
-      <section aria-labelledby="dictionary-title" className="flex flex-col gap-8">
-        <SectionHeading
-          id="dictionary-title"
-          title="Vague-term risk dictionary"
-          description="Common phrases that sound like requirements but cannot be built or priced without a follow-up question."
-        />
-        <div className="overflow-x-auto rounded-xl border border-border">
-          <table className="w-full min-w-[36rem] text-left">
+      <section aria-labelledby="dictionary-title" className="border-t border-outline bg-background">
+        <div className="mx-auto flex max-w-[1152px] flex-col gap-8 px-6 py-16">
+          <div className="max-w-prose flex flex-col gap-4">
+            <h2 id="dictionary-title" className="font-headline text-headline-lg-mobile font-bold text-on-surface-strong lg:text-headline-lg">
+              Vague-term risk dictionary
+            </h2>
+            <p className="text-pretty font-body text-body-lg text-on-surface">
+              Common phrases that sound like requirements but cannot be built or priced without a follow-up question.
+            </p>
+          </div>
+          <div className="overflow-x-auto rounded-2xl border border-outline bg-surface p-6 card-shadow">
+          <table className="w-full min-w-[36rem] border-collapse text-left">
             <caption className="sr-only">Vague terms, the risk they carry, and the clarification needed</caption>
-            <thead className="bg-secondary text-sm text-muted-foreground">
+            <thead>
               <tr>
-                <th scope="col" className="px-5 py-3 font-medium">Term</th>
-                <th scope="col" className="px-5 py-3 font-medium">Risk</th>
-                <th scope="col" className="px-5 py-3 font-medium">Clarification needed</th>
+                <th scope="col" className="border-b border-outline py-4 pr-6 font-label text-label-lg text-on-surface-strong">Term</th>
+                <th scope="col" className="border-b border-outline px-6 py-4 font-label text-label-lg text-on-surface-strong">Risk</th>
+                <th scope="col" className="border-b border-outline py-4 pl-6 font-label text-label-lg text-on-surface-strong">Clarification needed</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-border bg-card">
+            <tbody className="divide-y divide-outline font-body text-body-md text-on-surface">
               {VAGUE_TERMS.map((row) => (
                 <tr key={row.term}>
-                  <th scope="row" className="px-5 py-4 font-mono font-medium text-warning">
+                  <th scope="row" className="py-4 pr-6 font-bold text-on-surface-strong">
                     {`“${row.term}”`}
                   </th>
-                  <td className="px-5 py-4 text-muted-foreground">{row.risk}</td>
-                  <td className="px-5 py-4">{row.clarification}</td>
+                  <td className="px-6 py-4">{row.risk}</td>
+                  <td className="py-4 pl-6">{row.clarification}</td>
                 </tr>
               ))}
             </tbody>
           </table>
+          </div>
         </div>
       </section>
 
-      <section aria-labelledby="safeguards-title" className="flex flex-col gap-8">
-        <SectionHeading id="safeguards-title" title="Six safeguards" />
-        <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <section aria-labelledby="safeguards-title" className="border-t border-outline bg-background">
+        <div className="mx-auto flex max-w-[1152px] flex-col gap-8 px-6 py-16">
+          <h2 id="safeguards-title" className="font-headline text-headline-lg-mobile font-bold text-on-surface-strong lg:text-headline-lg">
+            Six safeguards
+          </h2>
+          <ul className="grid grid-cols-1 items-stretch gap-6 md:grid-cols-2 lg:grid-cols-3">
           {SAFEGUARDS.map((safeguard) => {
             const Icon = safeguard.icon
             return (
-              <li key={safeguard.text} className="flex items-start gap-4 rounded-xl border border-border bg-card p-5">
-                <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-accent text-primary">
-                  <Icon className="size-4" aria-hidden="true" />
+              <li key={safeguard.text} className="flex h-full items-start gap-4 rounded-2xl border border-outline bg-surface p-6 card-shadow transition-transform duration-120 hover:-translate-y-0.5">
+                <span className="flex size-9 shrink-0 items-center justify-center text-primary">
+                  <Icon className="size-6" aria-hidden="true" />
                 </span>
-                <p className="text-pretty leading-relaxed">{safeguard.text}</p>
+                <p className="text-pretty font-body text-body-md text-on-surface-strong">{safeguard.text}</p>
               </li>
             )
           })}
-        </ul>
+          </ul>
+
+          <aside
+            aria-labelledby="limitation-title"
+            className="flex items-start gap-4 rounded-2xl border border-status-unclear/30 bg-status-unclear-surface p-6"
+          >
+            <TriangleAlert className="size-6 shrink-0 text-status-unclear" aria-hidden="true" />
+            <div className="flex flex-col gap-1">
+              <h2 id="limitation-title" className="font-headline text-title-lg font-bold text-status-unclear">
+                Known limitation
+              </h2>
+              <p className="text-pretty font-body text-body-md text-on-surface-strong">
+                The quote check proves a phrase exists in the request, not that the classification is correct. A real
+                quote can still be placed in the wrong level, which is why every result stays a draft for human review.
+              </p>
+            </div>
+          </aside>
+        </div>
       </section>
 
-      <aside
-        aria-labelledby="limitation-title"
-        className="flex flex-col gap-3 rounded-xl border border-warning/30 bg-warning/10 p-6 sm:flex-row sm:items-start sm:gap-4"
-      >
-        <TriangleAlert className="size-5 shrink-0 text-warning" aria-hidden="true" />
-        <div className="flex flex-col gap-1">
-          <h2 id="limitation-title" className="font-semibold text-warning">
-            Known limitation
-          </h2>
-          <p className="text-pretty leading-relaxed">
-            The quote check proves a phrase exists in the request, not that the classification is correct. A real
-            quote can still be placed in the wrong level, which is why every result stays a draft for human review.
-          </p>
+      <div className="h-10 bg-gradient-to-b from-background to-dark-bg" aria-hidden="true" />
+
+      <section className="bg-dark-bg">
+        <div className="mx-auto max-w-[1152px] px-6 py-16">
+          <div className="flex flex-col gap-6 rounded-2xl border border-dark-outline bg-dark-surface p-8 dark-card-shadow sm:flex-row sm:items-center sm:justify-between">
+            <h2 className="text-balance font-headline text-headline-md font-bold text-dark-heading">
+              Ready to verify your next client request?
+            </h2>
+            <Link
+              href="/analyze"
+              className="inline-flex shrink-0 items-center justify-center gap-2 rounded-md bg-dark-accent px-6 py-2 font-label text-label-lg text-on-dark-accent transition-colors duration-120 hover:bg-dark-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-accent focus-visible:ring-offset-2 focus-visible:ring-offset-dark-surface"
+            >
+              Try the analyser
+              <ArrowRight className="size-4" aria-hidden="true" />
+            </Link>
+          </div>
         </div>
-      </aside>
+      </section>
     </main>
   )
 }

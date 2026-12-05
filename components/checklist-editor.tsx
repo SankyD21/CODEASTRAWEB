@@ -45,20 +45,20 @@ export function ChecklistEditor({ initialItems }: { initialItems: ChecklistItem[
           return (
             <li
               key={item.id}
-              className="group flex items-center gap-3 rounded-lg px-2 py-1.5 transition-colors hover:bg-muted"
+              className="group flex items-center gap-3 rounded-lg px-2 py-1.5 transition-colors hover:bg-background"
             >
               <input
                 id={inputId}
                 type="checkbox"
                 checked={item.done}
                 onChange={() => toggle(item.id)}
-                className="size-4 shrink-0 cursor-pointer rounded accent-primary outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+                className="size-4 shrink-0 cursor-pointer rounded border-outline-strong text-primary accent-primary outline-none focus-visible:ring-2 focus-visible:ring-primary"
               />
               <label
                 htmlFor={inputId}
                 className={cn(
-                  'min-w-0 flex-1 cursor-pointer text-sm leading-relaxed',
-                  item.done && 'text-muted-foreground line-through',
+                  'min-w-0 flex-1 cursor-pointer font-body text-body-md leading-relaxed text-on-surface-strong',
+                  item.done && 'text-on-surface-muted line-through',
                 )}
               >
                 {item.label}
@@ -77,7 +77,7 @@ export function ChecklistEditor({ initialItems }: { initialItems: ChecklistItem[
         })}
       </ul>
 
-      <form onSubmit={add} className="flex gap-2">
+      <form onSubmit={add} className="flex flex-col gap-2 sm:flex-row">
         <label htmlFor={`${baseId}-new`} className="sr-only">
           New deliverable
         </label>
@@ -86,9 +86,9 @@ export function ChecklistEditor({ initialItems }: { initialItems: ChecklistItem[
           value={draft}
           onChange={(e) => setDraft(e.target.value)}
           placeholder="Add a deliverable…"
-          className="h-8 min-w-0 flex-1 rounded-lg border border-input bg-background px-3 text-sm outline-none transition-colors placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30"
+          className="h-9 min-w-0 flex-1 rounded-lg border border-outline-strong bg-background px-3 font-body text-body-sm outline-none transition-colors placeholder:text-on-surface-muted focus-visible:border-primary focus-visible:ring-1 focus-visible:ring-primary"
         />
-        <Button type="submit" variant="outline" disabled={!draft.trim()}>
+        <Button type="submit" variant="outline" disabled={!draft.trim()} className="h-9 rounded-md border-outline-strong px-4 text-on-surface-strong hover:border-primary hover:text-primary">
           <Plus aria-hidden="true" />
           Add
         </Button>
