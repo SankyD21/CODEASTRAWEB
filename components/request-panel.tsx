@@ -84,7 +84,7 @@ export function RequestPanel({ value, onChange, onAnalyse, isLoading, activeQuot
               {value.slice(0, quoteIndex)}
               <mark
                 ref={markRef}
-                className="rounded bg-dark-status-unclear-surface px-1 font-bold text-dark-status-unclear"
+                className="rounded-sm bg-amber-400/40 text-transparent"
               >
                 {activeQuote}
               </mark>
